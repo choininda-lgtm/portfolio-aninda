@@ -1,0 +1,191 @@
+/* ===== Kertas / paper ===== */
+.paper {
+  position: relative;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: var(--shadow-paper);
+}
+.paper--grid {
+  /* kertas kotak-kotak baby blue */
+  background-image: linear-gradient(rgba(94, 169, 214, 0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(94, 169, 214, 0.16) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.paper--pink {
+  background-color: var(--pink-50);
+}
+.stitched::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed var(--pink-300);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* ===== Washi tape ===== */
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 104px;
+  height: 28px;
+  top: -13px;
+  left: 50%;
+  margin-left: -52px;
+  transform: rotate(var(--tape-rot, -4deg));
+  background: repeating-linear-gradient(135deg, rgba(255, 185, 209, 0.82) 0 9px, rgba(255, 234, 241, 0.88) 9px 18px);
+  box-shadow: 0 1px 2px rgba(143, 39, 80, 0.16);
+  clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 50%, 98% 75%, 100% 100%, 0 100%, 2% 75%, 0 50%, 2% 25%);
+  pointer-events: none;
+}
+.tape--blue {
+  background: repeating-linear-gradient(45deg, rgba(166, 211, 239, 0.85) 0 9px, rgba(226, 241, 251, 0.9) 9px 18px);
+}
+.tape--dots {
+  background-color: rgba(255, 234, 241, 0.9);
+  background-image: radial-gradient(rgba(232, 99, 154, 0.55) 2px, transparent 2.5px);
+  background-size: 12px 12px;
+}
+.tape--left {
+  left: -26px;
+  top: 14px;
+  margin-left: 0;
+  --tape-rot: -42deg;
+}
+.tape--right {
+  left: auto;
+  right: -26px;
+  top: 14px;
+  margin-left: 0;
+  --tape-rot: 42deg;
+}
+
+/* ===== Polaroid ===== */
+.polaroid {
+  --tilt: -3deg;
+  position: relative;
+  background: #fff;
+  padding: 12px 12px 0;
+  border-radius: 3px;
+  box-shadow: var(--shadow-paper);
+  transform: rotate(var(--tilt));
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.polaroid:hover,
+.polaroid:focus-within {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: var(--shadow-lift);
+}
+.polaroid__photo {
+  position: relative;
+  aspect-ratio: var(--ratio, 1 / 1);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--pink-100), var(--blue-100));
+}
+.polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.polaroid__caption {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  text-align: center;
+  padding: 0.7rem 0.5rem 1rem;
+  color: var(--pink-700);
+}
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  color: var(--pink-500);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 2px, transparent 2.5px);
+  background-size: 18px 18px;
+}
+.photo-placeholder svg {
+  width: 44%;
+  max-width: 120px;
+  height: auto;
+}
+
+/* ===== Stiker & dekorasi ===== */
+.deco {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 6px 8px rgba(143, 39, 80, 0.18));
+}
+.deco--bob {
+  animation: bob 5s ease-in-out infinite;
+}
+.deco--spin {
+  animation: wiggle 6s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(calc(var(--r, 0deg) + 3deg));
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + 8deg));
+  }
+}
+
+/* ===== Chip / label tech ===== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--pink-700);
+  background: var(--pink-100);
+  border: 1.5px solid var(--pink-200);
+  border-radius: 999px;
+}
+.chip--blue {
+  color: var(--blue-700);
+  background: var(--blue-100);
+  border-color: var(--blue-200);
+}
+.chip--hand {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.05rem 0.8rem;
+  transform: rotate(-2deg);
+}
+
+/* ===== Reveal on scroll ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.no-js-reveal .reveal {
+  opacity: 1;
+  transform: none;
+}
