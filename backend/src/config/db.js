@@ -2,10 +2,23 @@ import fs from 'node:fs';
 import mysql from 'mysql2/promise';
 import { env } from './env.js';
 
+
 function sslOptions() {
   if (!env.db.ssl) return undefined;
-  const options = { minVersion: 'TLSv1.2', rejectUnauthorized: true };
-  if (env.db.sslCa) options.ca = fs.readFileSync(env.db.sslCa);
+
+  const options = {
+    minVersion: 'TLSv1.2',
+    rejectUnauthorized: true,
+  };
+
+  if (env.db.sslCa) {
+    const ca = env.db.sslCa.includes('-----BEGIN CERTIFICATE-----')
+      ? env.db.sslCa.replace(/\\n/g, '\n')
+      : fs.readFileSync(env.db.sslCa, 'utf8');
+
+    options.ca = ca;
+  }
+
   return options;
 }
 
